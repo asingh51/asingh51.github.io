@@ -14,10 +14,6 @@ export default function Home() {
   return (
     <Layout>
       <section className="relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-brand/20 blur-3xl dark:bg-sky-500/10"
-        />
         <ArchDiagram
           decorative
           className="pointer-events-none absolute bottom-4 right-0 w-[420px] max-w-none hidden lg:block"
@@ -45,11 +41,20 @@ export default function Home() {
             </motion.h1>
 
             <p className="mt-4 text-gray-700 dark:text-gray-300 max-w-2xl sm:hidden">
-              I design scalable systems, cut costs, and grow engineers through clear process.
+              Tech Lead at Deloitte, founder of <Link to="/projects/jobminglr" className="underline underline-offset-4">JobMinglr</Link>.
+              Built: <Link to="/projects/cdc-vaccine-system" className="underline underline-offset-4">$50M CDC AWS re-platform</Link>,{" "}
+              <Link to="/projects/state-of-illinois-disease-surveillance" className="underline underline-offset-4">Illinois HL7/Bedrock RAG pipeline</Link> (AWS re:Invent, 2nd place).
             </p>
             <p className="mt-4 text-gray-700 dark:text-gray-300 max-w-2xl hidden sm:block">
-              I'm Abhay (Sunny) — I design scalable systems, cut infra costs without cutting
-              corners, and grow engineers through clear processes and mentorship.
+              I'm Abhay (Sunny). Tech Lead at Deloitte and founder of{" "}
+              <Link to="/projects/jobminglr" className="underline underline-offset-4 hover:text-brand dark:hover:text-sky-400">JobMinglr</Link>.
+              Recent work: re-platformed a{" "}
+              <Link to="/projects/cdc-vaccine-system" className="underline underline-offset-4 hover:text-brand dark:hover:text-sky-400">CDC vaccine-administration system</Link>{" "}
+              to AWS for $50M in savings, led a 10-engineer team on an{" "}
+              <Link to="/projects/state-of-illinois-disease-surveillance" className="underline underline-offset-4 hover:text-brand dark:hover:text-sky-400">AWS Bedrock RAG pipeline</Link>{" "}
+              processing 3M+ HL7 records for Illinois (2nd place, Deloitte AWS Innovation
+              Challenge), and shipped a Humana prior-authorization platform (Athena, Availity X12
+              278) in 5 weeks.
             </p>
 
             <p className="mt-3 text-sm text-gray-600 dark:text-gray-300 max-w-2xl sm:hidden">
@@ -58,12 +63,12 @@ export default function Home() {
             </p>
             <p className="mt-3 text-sm text-gray-600 dark:text-gray-300 max-w-2xl hidden sm:block">
               Looking for a <strong className="text-gray-900 dark:text-gray-100">Tech Lead</strong> role
-              at a Series B+ product company in healthcare, fintech, or infrastructure — owning a
+              at a Series B+ product company in healthcare, fintech, or infrastructure, owning a
               system end-to-end for a team of 5–15 engineers. Full-time, remote (US) or hybrid from
               Austin, TX.
             </p>
             <p className="mt-2 text-gray-500 dark:text-gray-400 text-sm">
-              Core stack: React, Java/Spring, AWS, PostgreSQL<span className="hidden sm:inline">, JavaScript, Python, MongoDB</span>.
+              Core stack: React, AWS (Bedrock, Lambda), HL7/X12, PostgreSQL<span className="hidden sm:inline">, Java/Spring, Node.js, Kafka, Docker</span>.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -139,30 +144,28 @@ export default function Home() {
       </section>
 
       <section className="max-w-6xl mx-auto px-6 pb-12">
-        <div className="rounded-2xl bg-gray-50 dark:bg-gray-900/60 p-8 border border-gray-100 dark:border-gray-800">
-          <h2 className="text-xl font-semibold">Focus Areas</h2>
-          <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">Each tag links to the case study or post that backs it up.</p>
-          <div className="mt-4 flex flex-wrap gap-2 text-sm">
-            {[
-              { t: "System design", to: "/projects/cdc-vaccine-system" },
-              { t: "Service contracts & SLAs", to: "/projects/cdc-vaccine-system" },
-              { t: "Observability (logs/metrics/traces)", to: "/projects/cdc-vaccine-system" },
-              { t: "Resiliency (retries/DLQ/circuit breakers)", to: "/projects/cdc-vaccine-system" },
-              { t: "CI/CD & release hygiene", to: "/writing/why-fridays-are-for-demos" },
-              { t: "Cost-aware architectures", to: "/writing/adrs-that-survive-contact-with-reality" },
-              { t: "Mentorship & review rubrics", to: "/writing/the-30-60-90-mentorship-playbook" },
-              { t: "HL7/eICR & public health data", to: "/projects/state-of-illinois-disease-surveillance" },
-              { t: "GenAI pilots (Bedrock)", to: "/projects/state-of-illinois-disease-surveillance" },
-            ].map(({ t, to }) => (
-              <Link
-                key={t}
-                to={to}
-                className="rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-1 hover:border-brand hover:text-brand dark:hover:border-sky-400 dark:hover:text-sky-400 transition"
-              >
-                {t}
-              </Link>
-            ))}
-          </div>
+        <h2 className="text-xl font-semibold">Focus Areas</h2>
+        <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">Each tag links to the case study or post that backs it up.</p>
+        <div className="mt-4 flex flex-wrap gap-2 text-sm">
+          {[
+            { t: "System design", to: "/projects/cdc-vaccine-system" },
+            { t: "Service contracts & SLAs", to: "/projects/cdc-vaccine-system" },
+            { t: "Observability (logs/metrics/traces)", to: "/projects/cdc-vaccine-system" },
+            { t: "Resiliency (retries/DLQ/circuit breakers)", to: "/projects/cdc-vaccine-system" },
+            { t: "CI/CD & release hygiene", to: "/writing/why-fridays-are-for-demos" },
+            { t: "Cost-aware architectures", to: "/writing/adrs-that-survive-contact-with-reality" },
+            { t: "Mentorship & review rubrics", to: "/writing/the-30-60-90-mentorship-playbook" },
+            { t: "HL7/eICR & public health data", to: "/projects/state-of-illinois-disease-surveillance" },
+            { t: "GenAI pilots (Bedrock)", to: "/projects/state-of-illinois-disease-surveillance" },
+          ].map(({ t, to }) => (
+            <Link
+              key={t}
+              to={to}
+              className="rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-1 hover:border-brand hover:text-brand dark:hover:border-sky-400 dark:hover:text-sky-400 transition"
+            >
+              {t}
+            </Link>
+          ))}
         </div>
       </section>
 

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "gatsby";
-import { Briefcase, Network, User, PenLine, Menu, X } from "lucide-react";
+import { Briefcase, Network, User, PenLine, BookOpen, Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
 const activeClassName = "text-brand dark:text-sky-400";
@@ -41,6 +41,14 @@ const Nav = () => {
               Writing
             </Link>
             <Link
+              to="/blog"
+              activeClassName={activeClassName}
+              className="flex items-center gap-2 hover:text-brand dark:hover:text-sky-400"
+            >
+              <BookOpen size={16} />
+              Blog
+            </Link>
+            <Link
               to="/about"
               activeClassName={activeClassName}
               className="flex items-center gap-2 hover:text-brand dark:hover:text-sky-400"
@@ -73,6 +81,9 @@ const Nav = () => {
             </Link>
             <Link to="/writing" className="block py-2" onClick={() => setOpen(false)}>
               Writing
+            </Link>
+            <Link to="/blog" className="block py-2" onClick={() => setOpen(false)}>
+              Blog
             </Link>
             <Link to="/about" className="block py-2" onClick={() => setOpen(false)}>
               About
