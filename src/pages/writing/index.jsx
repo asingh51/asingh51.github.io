@@ -23,6 +23,16 @@ export default function WritingIndex() {
         </p>
 
         <div className="mt-8 space-y-6">
+          <Link
+            to="/writing/code-notes"
+            className="block rounded-2xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition"
+          >
+            <div className="text-xs text-gray-500 dark:text-gray-400">Snippets</div>
+            <h2 className="mt-1 text-lg font-semibold">Code notes</h2>
+            <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
+              Demo code and working notes, pasted as-is with a copy button.
+            </p>
+          </Link>
           {posts.map((p) => (
             <Link
               key={p.slug}
